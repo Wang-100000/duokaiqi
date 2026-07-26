@@ -1,4 +1,4 @@
-﻿# 账号多开器（duokaiqi）
+﻿# Web多开器（Web duokaiqi）
 
 一个本地运行的桌面小工具，左侧管理网址/账号，右侧用 WebView 按不同 Session 隔离打开多个账号。
 
