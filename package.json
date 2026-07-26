@@ -1,13 +1,39 @@
 {
   "name": "account-multi-open",
   "version": "1.0.0",
-  "description": "本地账号多开器",
+  "description": "???????",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:portable": "electron-builder --win portable"
   },
-  "dependencies": {
+  "devDependencies": {
+    "electron-builder": "^26.15.3",
+    "png-to-ico": "^3.0.2",
     "electron": "^43.2.0"
+  },
+  "build": {
+    "appId": "com.example.duokaiqi",
+    "productName": "?????",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "tubiao.png",
+      "build/icon.ico"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "duokaiqi-portable.exe"
+    }
   }
-}\n
+}
