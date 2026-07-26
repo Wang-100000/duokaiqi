@@ -1,4 +1,4 @@
-﻿# Dependencies
+# Dependencies
 node_modules/
 
 # Account data (contains login sessions, keep local)
@@ -16,4 +16,8 @@ Thumbs.db
 # Build outputs
 dist/
 out/
-\n账号多开器-便携版.exe\nrelease.json\n
+
+# 本地打包产物
+Web多开器-便携版.exe
+账号多开器-便携版.exe
+release.json
