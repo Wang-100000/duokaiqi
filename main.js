@@ -2,6 +2,11 @@
 const path = require('path');
 const fs = require('fs').promises;
 
+// ???????????? exe ????? data ????
+if (app.isPackaged) {
+  app.setPath('userData', path.join(path.dirname(process.execPath), 'data'));
+}
+
 const ACCOUNTS_FILE = path.join(app.getPath('userData'), 'accounts.json');
 
 async function readAccounts() {
@@ -26,6 +31,7 @@ function createWindow() {
     minWidth: 900,
     minHeight: 600,
     title: '账号多开器',
+    icon: path.join(__dirname, 'tubiao.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
