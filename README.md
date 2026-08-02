@@ -9,7 +9,6 @@
 - **账号管理**：添加网站并设置别名、勾选多个账号启动时自动打开、单独清除某个账号的登录态
 - **插件系统**：加载本地扩展（如 Tampermonkey）、启用/停用、固定到工具栏；内置 Tampermonkey，并支持从 GitHub/Edge 扩展商店下载安装
 - **外部浏览器带账号跳转**：点击工具栏「用系统浏览器打开当前页面」，应用会启动一个专用 Edge/Chrome 窗口，并自动把当前账号的登录态（cookie）同步进去
-- **自动加载本机 Tampermonkey**：外部浏览器窗口会自动加载本机 Edge 已安装的 Tampermonkey 扩展
 - **便携版**：数据存放在 exe 同级的 `data` 目录，换电脑/免安装 Node.js 直接运行
 
 ## 运行方式
@@ -72,7 +71,7 @@ npm run build:portable
 ## 已知限制
 
 - **内嵌浏览器中的 Tampermonkey 用户脚本无法注入**：Electron 未实现 Chrome 的 `userScripts` API，且不触发扩展所需的页面事件，这是内核层面的限制，不是设置问题
-- **外部浏览器使用独立档案**：带账号跳转打开的 Edge/Chrome 使用应用自己的数据目录，与日常浏览器相互隔离；Tampermonkey 脚本数据不会自动从本机迁移
+- **外部浏览器使用独立档案**：带账号跳转打开的 Edge/Chrome 使用应用自己的数据目录，与日常浏览器相互隔离
 - **外部浏览器依赖本机已安装 Edge 或 Chrome**：找不到时回退为系统默认浏览器打开
 - 应用内嵌浏览器对部分扩展 API 支持有限（如 cookies / downloads / notifications 等权限不可用）
 

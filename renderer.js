@@ -81,7 +81,17 @@ async function loadAccounts() {
 }
 
 async function saveAccounts() {
-  await window.electronAPI.saveAccounts(accounts);
+  try {
+    const res = await window.electronAPI.saveAccounts(accounts);
+    if (res && res.ok === false) {
+      console.error('保存账号失败:', res.error);
+      alert('保存账号失败：' + (res.error || '未知错误'));
+    }
+    return res;
+  } catch (err) {
+    console.error('保存账号异常:', err);
+    alert('保存账号失败：' + (err && err.message ? err.message : String(err)));
+  }
 }
 
 function renderSidebar() {

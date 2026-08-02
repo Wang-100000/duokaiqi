@@ -14,11 +14,6 @@ const BROWSER_CANDIDATES = [
   'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
 ];
 
-const EDGE_USER_DATA_BASE = path.join(process.env.LOCALAPPDATA || '', 'Microsoft', 'Edge', 'User Data');
-
-// 只加载 Tampermonkey 一个扩展（Edge 商店官方 ID）
-const TAMPERMONKEY_EXTENSION_ID = 'iikmkjmpaadaobahmlepeloendndfphd';
-
 const START_TIMEOUT = 20000;
 const POLL_INTERVAL = 300;
 
@@ -29,43 +24,6 @@ function findBrowserPath() {
     } catch (e) { /* ignore */ }
   }
   return null;
-}
-
-// 扫描本机 Edge 中 Tampermonkey 的安装目录（默认档案 + 所有 Profile）
-function getLocalTampermonkeyExtension() {
-  const out = [];
-  if (!EDGE_USER_DATA_BASE || !fs.existsSync(EDGE_USER_DATA_BASE)) return out;
-
-  const profileNames = ['Default'];
-  for (let i = 1; i <= 20; i++) {
-    const p = `Profile ${i}`;
-    if (fs.existsSync(path.join(EDGE_USER_DATA_BASE, p))) profileNames.push(p);
-  }
-
-  const seen = new Set();
-  for (const profile of profileNames) {
-    const extRoot = path.join(EDGE_USER_DATA_BASE, profile, 'Extensions');
-    let entries = [];
-    try { entries = fs.readdirSync(extRoot, { withFileTypes: true }); } catch (e) { continue; }
-    for (const ent of entries) {
-      if (!ent.isDirectory() || ent.name !== TAMPERMONKEY_EXTENSION_ID) continue;
-      const idDir = path.join(extRoot, ent.name);
-      let versions = [];
-      try { versions = fs.readdirSync(idDir, { withFileTypes: true }); } catch (e) { continue; }
-      for (const v of versions) {
-        if (!v.isDirectory()) continue;
-        const dir = path.join(idDir, v.name);
-        if (fs.existsSync(path.join(dir, 'manifest.json'))) {
-          const key = dir.toLowerCase();
-          if (!seen.has(key)) {
-            seen.add(key);
-            out.push(dir);
-          }
-        }
-      }
-    }
-  }
-  return out;
 }
 
 function sleep(ms) {
@@ -175,13 +133,11 @@ function cdpConnect(wsUrl, timeoutMs = 10000) {
 
 async function startBrowser(browserPath, profileDir, extraArgs = []) {
   await fsp.mkdir(profileDir, { recursive: true });
-  const loadExtensions = getLocalTampermonkeyExtension();
   const args = [
     `--user-data-dir=${profileDir}`,
     '--remote-debugging-port=0',
     '--no-first-run',
     '--no-default-browser-check',
-    ...(loadExtensions.length > 0 ? [`--load-extension=${loadExtensions.join(',')}`] : []),
     ...extraArgs,
     'about:blank',
   ];
@@ -255,7 +211,6 @@ async function syncCookiesAndNavigate(partition, url, browserPath, profileDir, o
 
 module.exports = {
   findBrowserPath,
-  getLocalTampermonkeyExtension,
   syncCookiesAndNavigate,
   getOrStartBrowser,
   normalizeProfileId,

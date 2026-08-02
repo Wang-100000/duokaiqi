@@ -36,6 +36,7 @@ async function readAccounts() {
 }
 
 async function writeAccounts(accounts) {
+  await fs.mkdir(path.dirname(ACCOUNTS_FILE), { recursive: true });
   await fs.writeFile(ACCOUNTS_FILE, JSON.stringify(accounts, null, 2), 'utf-8');
 }
 
@@ -265,6 +266,7 @@ function createAppMenu() {
 }
 
 app.whenReady().then(async () => {
+  await fs.mkdir(app.getPath('userData'), { recursive: true });
   await ensureBundledExtensions();
   createAppMenu();
   createWindow();
@@ -283,8 +285,12 @@ ipcMain.handle('get-accounts', async () => {
 });
 
 ipcMain.handle('save-accounts', async (event, accounts) => {
-  await writeAccounts(accounts);
-  return true;
+  try {
+    await writeAccounts(accounts);
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message || String(err) };
+  }
 });
 
 ipcMain.handle('clear-session', async (event, partition) => {
