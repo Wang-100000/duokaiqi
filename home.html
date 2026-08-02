@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+<title>首页</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(160deg, #eef4ff 0%, #f9fafb 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wrap { width: 640px; max-width: 90vw; text-align: center; }
+  .logo { font-size: 30px; font-weight: 700; color: #1f2937; margin-bottom: 6px; }
+  .logo span { color: #3b82f6; }
+  .sub { font-size: 13px; color: #9ca3af; margin-bottom: 28px; }
+  .search-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 24px;
+    padding: 6px 6px 6px 18px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.06);
+  }
+  .search-row input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    height: 34px;
+    background: transparent;
+    color: #111827;
+    min-width: 0;
+  }
+  .search-row select {
+    height: 32px;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 0 8px;
+    font-size: 12px;
+    color: #374151;
+    background: #f9fafb;
+    outline: none;
+  }
+  .search-row button {
+    height: 34px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 17px;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .search-row button:hover { background: #2563eb; }
+  .tips { margin-top: 18px; font-size: 12px; color: #b0b7c3; }
+  .tips b { color: #7b8794; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">多开<span>浏览器</span></div>
+  <div class="sub">搜索即打开 · 每个账号独立会话</div>
+  <div class="search-row">
+    <input id="q" type="text" placeholder="输入关键词，回车或点搜索" autofocus />
+    <select id="engine">
+      <option value="edge">Edge（必应）</option>
+      <option value="google">谷歌</option>
+      <option value="baidu">百度</option>
+      <option value="bing">必应</option>
+    </select>
+    <button id="go">搜索</button>
+  </div>
+  <div class="tips">快捷键：<b>Ctrl+L</b> 聚焦地址栏 · 点工具栏 <b>首页</b> 随时回到这里</div>
+</div>
+<script>
+  (function () {
+    var ENGINES = {
+      edge: 'https://www.bing.com/search?q=',
+      bing: 'https://www.bing.com/search?q=',
+      baidu: 'https://www.baidu.com/s?wd=',
+      google: 'https://www.google.com/search?q='
+    };
+    var input = document.getElementById('q');
+    var select = document.getElementById('engine');
+    var saved = localStorage.getItem('homeEngine');
+    if (saved && ENGINES[saved]) select.value = saved;
+    function doSearch() {
+      var q = input.value.trim();
+      if (!q) return;
+      localStorage.setItem('homeEngine', select.value);
+      window.location.href = ENGINES[select.value] + encodeURIComponent(q);
+    }
+    document.getElementById('go').addEventListener('click', doSearch);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') doSearch(); });
+    select.addEventListener('change', function () { localStorage.setItem('homeEngine', select.value); });
+  })();
+</script>
+</body>
+</html>

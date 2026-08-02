@@ -28,6 +28,10 @@ html, body {
   flex-direction: column;
 }
 
+.sidebar.hidden {
+  display: none;
+}
+
 .sidebar-header {
   height: 64px;
   padding: 0 20px;
@@ -85,6 +89,14 @@ html, body {
 
 .account-item:hover {
   background: #f9fafb;
+}
+
+.account-item.dragging {
+  opacity: 0.5;
+}
+
+.account-item.drag-over {
+  border-top: 2px solid #3b82f6;
 }
 
 .account-item.active {
@@ -250,6 +262,13 @@ html, body {
 .tool-btn:disabled {
   color: #d1d5db;
   cursor: not-allowed;
+}
+
+.tool-btn.text-btn {
+  width: auto;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 #address-bar {
@@ -482,11 +501,394 @@ html, body {
   cursor: pointer;
 }
 
+.modal-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin: 0 0 14px;
+}
+
+.confirm-message {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.6;
+  margin: 0 0 8px;
+  text-align: center;
+  word-break: break-all;
+}
+
+.ext-modal {
+  width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.ext-hint {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+
+.ext-search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ext-search-row input {
+  flex: 1;
+  height: 32px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.ext-search-row input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.ext-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  margin: 14px 0 6px;
+}
+
+.ext-list {
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.ext-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.ext-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.ext-item:hover {
+  background: #f9fafb;
+}
+
+.ext-item + .ext-item {
+  border-top: 1px solid #f3f4f6;
+}
+
+.ext-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ext-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.ext-path {
+  font-size: 11px;
+  color: #9ca3af;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.ext-meta {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 1px;
+}
+
+.ext-desc {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ext-install {
+  flex-shrink: 0;
+  height: 26px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.ext-remove {
+  flex-shrink: 0;
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.ext-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ext-empty {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 13px;
+  padding: 24px 0;
+}
+
 .modal-actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
   margin-top: 20px;
+}
+
+/* ===== 插件管理面板（Edge 扩展页风格） ===== */
+.ext-panel {
+  width: 660px;
+  max-width: 94vw;
+  max-height: 88vh;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 16px 50px rgba(0,0,0,.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ext-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 8px;
+}
+
+.ext-panel-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.ext-panel-close {
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.ext-panel-close:hover {
+  background: #f3f4f6;
+}
+
+.ext-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0 20px 10px;
+}
+
+.ext-tools input {
+  flex: 1;
+  height: 32px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.ext-tools input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.ext-tools-spacer {
+  flex: 1;
+}
+
+.ext-list {
+  flex: 1;
+  overflow-y: auto;
+  border: none;
+  max-height: none;
+  border-radius: 0;
+  padding: 0 12px;
+}
+
+.ext-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.ext-item:hover {
+  background: #f7f8fa;
+}
+
+.ext-item + .ext-item {
+  border-top: none;
+}
+
+.ext-item.disabled .ext-name,
+.ext-item.disabled .ext-desc {
+  opacity: 0.55;
+}
+
+.ext-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ext-desc {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 420px;
+}
+
+.toggle {
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background: #d1d5db;
+  position: relative;
+  cursor: pointer;
+  transition: background .2s;
+  flex-shrink: 0;
+}
+
+.toggle::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  top: 2px;
+  left: 2px;
+  transition: left .2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+}
+
+.toggle.on {
+  background: #4f8ef7;
+}
+
+.toggle.on::after {
+  left: 20px;
+}
+
+.ext-more-btn {
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.ext-more-btn:hover {
+  background: #eceef1;
+}
+
+.ext-menu {
+  position: absolute;
+  right: 40px;
+  top: 42px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  z-index: 300;
+  min-width: 140px;
+  overflow: hidden;
+}
+
+.ext-menu-item {
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #374151;
+}
+
+.ext-menu-item:hover {
+  background: #f3f4f6;
+}
+
+.ext-menu-item.danger {
+  color: #b91c1c;
+}
+
+.ext-store-row {
+  padding: 10px 20px 14px;
+  text-align: center;
+  border-top: 1px solid #f3f4f6;
+}
+
+.ext-store-link {
+  border: none;
+  background: transparent;
+  color: #1a73e8;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+
+.ext-store-link:hover {
+  background: #eef3fe;
+}
+
+/* 固定到工具栏的插件图标 */
+.pinned-ext-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 2px;
+}
+
+.pinned-ext-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  cursor: pointer;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.pinned-ext-icon:hover {
+  background: #e5e7eb;
 }
 
 .btn {

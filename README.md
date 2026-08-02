@@ -1,4 +1,4 @@
-# 账号多开器（duokaiqi）
+# Web多开器（duokaiqi）
 
 一个本地运行的桌面小工具，左侧管理网址/账号，右侧用 WebView 按不同 Session 隔离打开多个账号。
 
@@ -11,7 +11,7 @@
 
 ### 方式一：便携版（推荐，无需安装 Node.js）
 
-1. 到 [Releases](https://github.com/Wang-100000/duokaiqi/releases) 下载 `duokaiqi-portable.exe`。
+1. 到 [Releases](https://github.com/Wang-100000/duokaiqi/releases) 下载 `Web多开器-便携版.exe`。
 2. 把 `.exe` 放到任意文件夹，双击即可运行。
 3. 第一次运行会稍等片刻生成缓存文件，之后直接打开。
 
@@ -36,7 +36,7 @@
 - `renderer.js` / `index.html` / `styles.css`：界面与交互
 - `preload.js`：主进程与渲染进程的安全通信桥接
 - `启动.bat` / `start.bat`：源码一键启动脚本
-- `dist/duokaiqi-portable.exe`：打包好的便携版程序
+- `dist/Web多开器-便携版.exe`：打包好的便携版程序
 
 ## 注意事项
 

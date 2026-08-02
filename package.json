@@ -1,7 +1,7 @@
 {
   "name": "account-multi-open",
   "version": "1.0.0",
-  "description": "???????",
+  "description": "Web 多账号隔离多开工具",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -9,31 +9,34 @@
     "build:portable": "electron-builder --win portable"
   },
   "devDependencies": {
+    "electron": "^43.2.0",
     "electron-builder": "^26.15.3",
-    "png-to-ico": "^3.0.2",
-    "electron": "^43.2.0"
+    "png-to-ico": "^3.0.2"
   },
   "build": {
     "appId": "com.example.duokaiqi",
-    "productName": "?????",
+    "productName": "Web多开器",
     "directories": {
       "output": "dist"
     },
     "files": [
       "main.js",
+      "external-browser.js",
       "preload.js",
       "renderer.js",
       "index.html",
       "styles.css",
       "tubiao.png",
-      "build/icon.ico"
+      "build/icon.ico",
+      "home.html",
+      "extensions/**/*"
     ],
     "win": {
       "target": "portable",
       "icon": "build/icon.ico"
     },
     "portable": {
-      "artifactName": "duokaiqi-portable.exe"
+      "artifactName": "Web多开器-便携版.exe"
     }
   }
 }

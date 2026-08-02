@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';" />
-  <title>账号多开器</title>
+  <title>Web多开器</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -22,10 +22,26 @@
 
     <main class="main">
       <div class="toolbar">
+        <button id="toggle-sidebar-btn" class="tool-btn" title="隐藏账号列表">&#9776;</button>
+        <button id="home-btn" class="tool-btn" title="首页/新标签页">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+        </button>
         <button id="nav-back" class="tool-btn" title="后退">&#9664;</button>
         <button id="nav-forward" class="tool-btn" title="前进">&#9654;</button>
         <button id="nav-reload" class="tool-btn" title="刷新">&#8635;</button>
         <input id="address-bar" type="text" placeholder="输入网址" />
+        <div id="pinned-ext-bar" class="pinned-ext-bar" title="固定插件"></div>
+        <button id="open-in-browser-btn" class="tool-btn" title="用系统浏览器打开当前页面" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+        </button>
+        <button id="ext-btn" class="tool-btn text-btn" title="管理浏览器插件">插件</button>
         <button id="clear-session-btn" class="danger-btn" title="清除当前账号登录态">清除登录态</button>
       </div>
 
@@ -57,9 +73,46 @@
         <input id="input-auto-open" type="checkbox" />
         <label for="input-auto-open">启动时自动打开</label>
       </div>
+      <p id="modal-error" class="modal-error hidden"></p>
       <div class="modal-actions">
         <button id="modal-cancel" class="btn btn-cancel">取消</button>
         <button id="modal-save" class="btn btn-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirm-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <h3>确认操作</h3>
+      <p id="confirm-message" class="confirm-message"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="btn btn-cancel">取消</button>
+        <button id="confirm-ok" class="btn btn-save">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ext-overlay" class="modal-overlay hidden">
+    <div class="ext-panel">
+      <div class="ext-panel-header">
+        <h3>扩展</h3>
+        <button id="ext-close" class="ext-panel-close" title="关闭">&#10005;</button>
+      </div>
+      <div class="ext-tools">
+        <input id="ext-search-input" type="text" placeholder="搜索 Edge 商店插件…" />
+        <button id="ext-search-btn" class="btn btn-save">搜索</button>
+        <span class="ext-tools-spacer"></span>
+        <button id="ext-crx-btn" class="btn btn-cancel">安装 .crx 文件</button>
+        <button id="ext-add" class="btn btn-cancel">添加插件文件夹</button>
+      </div>
+      <p class="ext-hint">开关可启用/停用插件，点 ⋮ 管理；固定到工具栏后可直接点击打开。</p>
+      <p id="ext-search-error" class="modal-error hidden"></p>
+      <div id="ext-search-results" class="ext-list hidden"></div>
+      <div class="ext-section-title">已安装</div>
+      <div id="ext-list" class="ext-list"></div>
+      <p id="ext-error" class="modal-error hidden"></p>
+      <div class="ext-store-row">
+        <button id="ext-store-btn" class="ext-store-link">获取 Microsoft Edge 扩展</button>
       </div>
     </div>
   </div>
