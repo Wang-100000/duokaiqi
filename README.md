@@ -9,21 +9,21 @@
 - **账号管理**：添加网站并设置别名、勾选多个账号启动时自动打开、单独清除某个账号的登录态
 - **插件系统**：加载本地扩展（如 Tampermonkey）、启用/停用、固定到工具栏；支持从 GitHub/Edge 扩展商店下载安装
 - **外部浏览器带账号跳转**：点击工具栏「用系统浏览器打开当前页面」，应用会启动一个专用 Edge/Chrome 窗口，并自动把当前账号的登录态（cookie）同步进去
-- **便携版**：数据存放在 exe 同级的 `data` 目录，换电脑/免安装 Node.js 直接运行
+- **安装版分发**：NSIS 安装包，中文安装界面、可选安装目录、桌面/开始菜单快捷方式
 
 ## 运行方式
 
-### 方式一：便携版（推荐，无需安装 Node.js）
+### 方式一：安装版（推荐，无需安装 Node.js）
 
-1. 到 [Releases](https://github.com/Wang-100000/duokaiqi/releases) 下载 `WebMultiOpen-Portable-v1.1.0.exe`
-2. 放到任意目录，双击即可运行
-3. 数据保存在 exe 同级的 `data` 目录（账号列表、登录态、插件配置等）
+1. 到 [Releases](https://github.com/Wang-100000/duokaiqi/releases) 下载 `WebMultiOpen-Setup-1.1.0.exe`
+2. 双击运行安装，选择安装目录，完成后从桌面/开始菜单快捷方式启动
+3. 数据保存在系统 `%APPDATA%` 目录（账号列表、登录态、插件配置等），卸载时不会删除
 
 ### 方式二：源码运行（适合开发/自定义）
 
 1. 克隆仓库：`git clone https://github.com/Wang-100000/duokaiqi.git`
 2. 安装依赖：`npm install`
-3. 启动：双击`start.bat`
+3. 启动：`npm start`（或双击 `start.bat`）
 
 ## 使用说明
 
@@ -55,16 +55,16 @@
 ├── styles.css             # 样式
 ├── home.html              # 首页/搜索页
 ├── build/                 # 打包图标等
-└── dist/                  # 打包输出（便携版 exe）
+└── dist/                  # 打包输出（安装版 exe）
 ```
 
-## 打包成 exe
+## 打包成安装包
 
 ```bash
-npm run build:portable
+npm run build
 ```
 
-产物位于 `dist/Web多开器-便携版.exe`。
+产物位于 `dist/Web多开器-1.1.0.exe`（NSIS 安装版）。
 
 ## 已知限制
 
