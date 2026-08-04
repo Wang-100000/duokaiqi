@@ -4,8 +4,8 @@ const fs = require('fs').promises;
 const externalBrowser = require('./external-browser');
 
 // 便携版运行时，数据存放到 exe 同级的 data 目录
-if (app.isPackaged) {
-  app.setPath('userData', path.join(path.dirname(process.execPath), 'data'));
+if (process.env.PORTABLE_EXECUTABLE_DIR) {
+  app.setPath('userData', path.join(process.env.PORTABLE_EXECUTABLE_DIR, 'data'));
 }
 
 const ACCOUNTS_FILE = path.join(app.getPath('userData'), 'accounts.json');

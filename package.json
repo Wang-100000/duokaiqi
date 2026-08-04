@@ -6,7 +6,7 @@
   "scripts": {
     "start": "electron .",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build:portable": "electron-builder --win portable"
+    "build": "electron-builder --win nsis"
   },
   "devDependencies": {
     "electron": "^43.2.0",
@@ -32,11 +32,18 @@
       "extensions/**/*"
     ],
     "win": {
-      "target": "portable",
+      "target": "nsis",
       "icon": "build/icon.ico"
     },
-    "portable": {
-      "artifactName": "Web多开器-便携版.exe"
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Web多开器",
+      "artifactName": "Web多开器-${version}.exe",
+      "language": "2052",
+      "deleteAppDataOnUninstall": false
     }
   }
 }
