@@ -49,7 +49,7 @@
 
 ```
 ├── main.js                # Electron 主进程：窗口、账号会话、插件加载、外部浏览器跳转
-├── external-browser.js    # 外部浏览器：发现 Edge/Chrome、CDP 连接、cookie 同步、加载本机 Tampermonkey
+├── external-browser.js    # 外部浏览器：发现 Edge/Chrome、CDP 连接、cookie 同步与带账号跳转
 ├── preload.js             # 主进程与渲染进程的安全通信桥
 ├── renderer.js            # 界面逻辑：账号列表、标签页、插件管理、工具栏
 ├── index.html             # 主界面
