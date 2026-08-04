@@ -12,17 +12,7 @@ const ACCOUNTS_FILE = path.join(app.getPath('userData'), 'accounts.json');
 const EXTENSIONS_FILE = path.join(app.getPath('userData'), 'extensions.json');
 const EXT_DIR_ROOT = path.join(app.getPath('userData'), 'extensions');
 const EXT_CACHE_DIR = path.join(app.getPath('userData'), 'extension-cache');
-const BUNDLED_REMOVED_FILE = path.join(app.getPath('userData'), 'bundled-removed.json');
 const githubReleaseCache = new Map();
-
-// 随应用内置的插件：首次启动自动复制到数据目录并注册
-const BUNDLED_EXTENSIONS = [
-  {
-    key: 'tampermonkey',
-    src: path.join(__dirname, 'extensions', 'tampermonkey'),
-    dest: path.join(app.getPath('userData'), 'extensions', 'bundled-tampermonkey'),
-  },
-];
 
 async function readAccounts() {
   try {
@@ -54,52 +44,6 @@ async function readExtensions() {
 
 async function writeExtensions(list) {
   await fs.writeFile(EXTENSIONS_FILE, JSON.stringify(list, null, 2), 'utf-8');
-}
-
-async function readBundledRemoved() {
-  try {
-    const data = JSON.parse(await fs.readFile(BUNDLED_REMOVED_FILE, 'utf-8'));
-    return Array.isArray(data) ? data : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-async function writeBundledRemoved(keys) {
-  await fs.writeFile(BUNDLED_REMOVED_FILE, JSON.stringify(keys, null, 2), 'utf-8');
-}
-
-// 首次启动把内置插件复制到数据目录并登记，之后随普通插件一起自动加载
-async function ensureBundledExtensions() {
-  const list = await readExtensions();
-  const removed = await readBundledRemoved();
-  let changed = false;
-  for (const be of BUNDLED_EXTENSIONS) {
-    if (list.some(e => e.bundled === be.key)) continue;
-    if (removed.includes(be.key)) continue;
-    const manifest = await readManifest(be.src).catch(() => null);
-    if (!manifest) {
-      console.warn(`[ext] 内置插件目录无效: ${be.src}`);
-      continue;
-    }
-    try {
-      await fs.rm(be.dest, { recursive: true, force: true });
-      await fs.cp(be.src, be.dest, { recursive: true });
-      list.push({
-        path: be.dest,
-        id: '',
-        name: (await resolveManifestName(manifest, be.src)) || be.key,
-        version: manifest.version || '',
-        bundled: be.key,
-        addedAt: Date.now(),
-      });
-      changed = true;
-    } catch (e) {
-      console.warn(`[ext] 内置插件复制失败: ${be.key} - ${e.message || e}`);
-    }
-  }
-  if (changed) await writeExtensions(list);
-  return list;
 }
 
 // 把已保存的插件加载进指定 session（每个账号 partition 一个独立 session）
@@ -267,7 +211,6 @@ function createAppMenu() {
 
 app.whenReady().then(async () => {
   await fs.mkdir(app.getPath('userData'), { recursive: true });
-  await ensureBundledExtensions();
   createAppMenu();
   createWindow();
 
@@ -408,14 +351,6 @@ ipcMain.handle('remove-extension', async (event, extPath, partitions) => {
     await fs.unlink(crxCachePath(item.storeCrxId)).catch(() => {});
     await fs.unlink(zipCachePath(item.storeCrxId)).catch(() => {});
   }
-  if (item && item.bundled) {
-    // 用户主动移除内置插件后不再自动恢复
-    const removed = await readBundledRemoved();
-    if (!removed.includes(item.bundled)) {
-      removed.push(item.bundled);
-      await writeBundledRemoved(removed);
-    }
-  }
   await writeExtensions(next);
   return next;
 });
@@ -461,7 +396,7 @@ async function prepareExtensionPage(extPath, partition) {
   return { id: fresh.id, manifest, partition: p, name: fresh.name || item.name || '插件' };
 }
 
-// 打开插件设置页（如 Tampermonkey 的脚本管理面板）
+// 打开插件设置页
 ipcMain.handle('open-extension-page', async (event, extPath, partition) => {
   const r = await prepareExtensionPage(extPath, partition);
   if (r.error) return { ok: false, error: r.error };

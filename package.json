@@ -28,8 +28,7 @@
       "styles.css",
       "tubiao.png",
       "build/icon.ico",
-      "home.html",
-      "extensions/**/*"
+      "home.html"
     ],
     "win": {
       "target": "nsis",
