@@ -103,42 +103,11 @@ function createWindow() {
 
   win.loadFile(path.join(__dirname, 'index.html'));
 
-  // 网页里的 window.open / target=_blank：真实放行弹窗（隐藏窗口），
-  // 加载完成后转为应用内新标签页，避免网站检测到“弹窗被拦截”
+  // 网页里的 window.open / target=_blank：不再弹独立窗口，改为应用内新标签页
   win.webContents.on('did-attach-webview', (event, guestContents) => {
-    guestContents.setWindowOpenHandler(() => ({
-      action: 'allow',
-      overrideBrowserWindowOptions: {
-        show: false,
-        autoHideMenuBar: true,
-      },
-    }));
-
-    guestContents.on('did-create-window', (popupWin) => {
-      // 隐藏窗口里的嵌套弹窗：转标签页，不弹出可见窗口
-      popupWin.webContents.setWindowOpenHandler(({ url: nestedUrl }) => {
-        if (/^https?:\/\//i.test(nestedUrl)) {
-          win.webContents.send('open-url-as-tab', nestedUrl);
-        }
-        return { action: 'deny' };
-      });
-
-      let timer = null;
-      const finish = () => {
-        if (timer) {
-          clearTimeout(timer);
-          timer = null;
-        }
-        if (popupWin.isDestroyed()) return;
-        const popupUrl = popupWin.webContents.getURL();
-        if (/^https?:\/\//i.test(popupUrl)) {
-          win.webContents.send('open-url-as-tab', popupUrl);
-        }
-        popupWin.close();
-      };
-      popupWin.webContents.once('did-finish-load', finish);
-      popupWin.webContents.once('did-fail-load', finish);
-      timer = setTimeout(finish, 10000);
+    guestContents.setWindowOpenHandler(({ url }) => {
+      win.webContents.send('open-url-as-tab', url);
+      return { action: 'deny' };
     });
   });
 
