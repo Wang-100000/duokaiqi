@@ -103,12 +103,9 @@ function createWindow() {
 
   win.loadFile(path.join(__dirname, 'index.html'));
 
-  // 网页里的 window.open / target=_blank：不再弹独立窗口，改为应用内新标签页
+  // 网页里的 window.open / target=_blank：允许真实弹窗（独立窗口），登录态沿用账号会话
   win.webContents.on('did-attach-webview', (event, guestContents) => {
-    guestContents.setWindowOpenHandler(({ url }) => {
-      win.webContents.send('open-url-as-tab', url);
-      return { action: 'deny' };
-    });
+    guestContents.setWindowOpenHandler(() => ({ action: 'allow' }));
   });
 
   win.webContents.on('console-message', (event, level, message) => {
